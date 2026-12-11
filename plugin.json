@@ -1,0 +1,16 @@
+{
+    "id": "dmsCalc",
+    "name": "Calc",
+    "description": "Launcher calculator without extra processes: maths, percentages, unit and base conversion, with history.",
+    "version": "1.0.0",
+    "author": "Matnazar Matnazarov",
+    "license": "MIT",
+    "icon": "calculate",
+    "type": "launcher",
+    "capabilities": ["launcher"],
+    "component": "./CalcLauncher.qml",
+    "settings": "./CalcSettings.qml",
+    "trigger": "=",
+    "requires_dms": ">=1.4.0",
+    "permissions": ["settings_read", "settings_write"]
+}
