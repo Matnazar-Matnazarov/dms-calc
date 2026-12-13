@@ -29,7 +29,7 @@ The trigger `=` and the other options are in **Settings → Plugins → Calc**.
 ## Develop
 
 ```sh
-node tests/calc.test.js   # 44 cases for the parser, units and percentages
+node tests/calc.test.js   # cases for the parser, units and percentages
 ```
 
 MIT © Matnazar Matnazarov

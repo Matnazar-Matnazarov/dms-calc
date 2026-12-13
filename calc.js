@@ -234,6 +234,7 @@ function evaluate(input, opts) {
             return { ok: true, value: out, text: fmt(out, sig) + " " + target, kind: "unit", extra: [] };
         }
         var v = parse(tokenize(q), ctx);
+        if (isNaN(v)) throw new Error("not a real number");
         var txt2 = fmt(v, sig), extra = [];
         if (isFinite(v) && Math.floor(v) === v && Math.abs(v) >= 10 && Math.abs(v) < 9007199254740992) {
             extra.push({ label: "hex", text: (v < 0 ? "-" : "") + "0x" + Math.abs(v).toString(16).toUpperCase() });
