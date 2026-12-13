@@ -18,6 +18,7 @@ t("max(3, 9, 4)", "9"); t("round(3.14159, 2)", "3.14"); t("gcd(12, 18)", "6");
 t("5 km to mi", "3.10685596119 mi"); t("100 c to f", "212 f"); t("1 gib to mb", "1073.741824 mb"); t("2 h to min", "120 min");
 t("255 to hex", "0xFF"); t("0xff to bin", "0b11111111"); t("5 kg to km", "ERR cannot convert mass to km".replace("to km", "to length"));
 t("foo(2)", "ERR unknown 'foo'"); t("2 +", "ERR expression ends early"); t("(2", "ERR missing )");
+t("max(1,200)", "200"); t("min(1,000, 5)", "0"); t("1,000 + 1", "1001"); t("12,345,678 / 1", "12345678");
 t("0.1 + 0.2", "0.3"); t("1e3 * 2", "2000");
 const lm = vm.runInContext("looksLikeMath", ctx);
 if (lm("hello") || !lm("2+2") || !lm("pi")) { bad++; console.log("FAIL looksLikeMath"); }

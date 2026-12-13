@@ -36,8 +36,21 @@ var FUNCS = {
     min: [-2, Math.min], max: [-2, Math.max], hypot: [-2, Math.hypot]
 };
 
+// "1,000" is a thousands separator only outside brackets: in max(1,200) the comma separates arguments.
+function stripThousands(s) {
+    var out = "", depth = 0;
+    for (var i = 0; i < s.length; i++) {
+        var ch = s[i];
+        if (ch === "(") depth++;
+        else if (ch === ")") depth--;
+        else if (ch === "," && depth <= 0 && /\d/.test(s[i - 1] || "") && /^\d{3}(\D|$)/.test(s.slice(i + 1))) continue;
+        out += ch;
+    }
+    return out;
+}
+
 function tokenize(src) {
-    var s = src.replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-").replace(/,(?=\d{3}(\D|$))/g, "");
+    var s = stripThousands(src.replace(/×/g, "*").replace(/÷/g, "/").replace(/−/g, "-"));
     var out = [], i = 0, m;
     while (i < s.length) {
         var ch = s[i];
